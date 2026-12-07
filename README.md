@@ -2,7 +2,16 @@
 
 Sistema Distribuído de Rastreamento de Manutenção Veicular.
 
-O PitTrack é um protótipo acadêmico para a disciplina XRSC09 - Sistemas Distribuídos. Ele simula uma plataforma para oficinas mecânicas pequenas e médias acompanharem ordens de serviço e enviarem atualizações em tempo real aos clientes.
+O PitTrack é um protótipo acadêmico para a disciplina XRSC09 - Sistemas Distribuídos (UNIFEI, 2026), desenvolvido por Gabriel Perez, Melissa Arantes e Pedro Furlaneto. Ele simula uma plataforma para oficinas mecânicas pequenas e médias acompanharem ordens de serviço e enviarem atualizações em tempo real aos clientes.
+
+## Destaques técnicos
+
+- **Arquitetura orientada a eventos:** API e quatro workers independentes comunicando por Redis Streams com consumer groups (`XREADGROUP`).
+- **Tempo real ponta a ponta:** Redis Pub/Sub → API → Socket.IO, com a tela da oficina e a do cliente atualizando ao vivo.
+- **Live de vídeo WebRTC** da oficina para o cliente, com sinalização via Socket.IO.
+- **Regras de negócio no backend:** máquina de estados que impede reparo antes do orçamento aprovado, peça antes do reparo e finalização antes dos testes.
+- **Upload de fotos e vídeos** vinculado automaticamente à etapa atual da ordem.
+- **Stack:** Node.js, Express, React, PostgreSQL, Redis, Socket.IO, WebRTC e Docker Compose, tudo sobe com um comando.
 
 ## Objetivo
 
@@ -201,3 +210,5 @@ Roteiro sugerido:
 - [Arquitetura](docs/architecture.md)
 - [Eventos](docs/events.md)
 - [Setup](docs/setup.md)
+- [Slides da apresentação](docs/apresentacao/pittrack-sistemas-distribuidos.pdf)
+- [Relatório do trabalho](docs/apresentacao/xrsc09-oficinas-mecanicas.pdf)
